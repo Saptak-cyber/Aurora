@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Aurora Blog
 
-## Getting Started
+Aurora is a modern community blogging platform built with Next.js App Router, TypeScript, Tailwind CSS (v4), MongoDB, and NextAuth credential authentication. It supports rich authoring in Markdown, email/password login, discovery features, and social interactions like likes.
 
-First, run the development server:
+### ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Email + password authentication with secure password hashing
+- MongoDB-backed storage for users, posts, tags, and likes
+- Markdown-based post editor with live publishing workflow
+- Homepage hero with featured, recent, and trending sections
+- Explore page with search, tag filtering, and popular tag cloud
+- Detailed post view with related reads and like toggles
+- Dashboard creator studio for writing, publishing, and deleting posts
+- Responsive design with custom theming and dark mode support (system-driven)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 🚀 Getting Started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Install dependencies**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. **Create an environment file**
 
-To learn more about Next.js, take a look at the following resources:
+   Add a `.env.local` file at the project root with values similar to:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```env
+   MONGODB_URI=your-mongodb-connection-string
+   # Optional: override default database name
+   # MONGODB_DB=next_blog
+   AUTH_SECRET=generate-with-openssl-rand-base64-32
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Run the development server**
 
-## Deploy on Vercel
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 🧪 Testing the flow
+
+1. Visit `/register` to create a new account.
+2. Use the dashboard to publish a Markdown-formatted post with tags.
+3. Browse the homepage and `/posts` feed to see your content.
+4. Log in from another browser/session to simulate a different reader.
+5. Try liking posts and filtering by tags or query.
+
+### 📦 Available scripts
+
+- `npm run dev` – start the dev server
+- `npm run build` – create a production build
+- `npm run start` – run the production server
+- `npm run lint` – run ESLint
+
+### 🛠️ Tech Stack
+
+- Next.js 15 App Router + TypeScript
+- Tailwind CSS v4 (@tailwindcss/postcss)
+- MongoDB & official driver
+- NextAuth with Credentials provider
+- React Hook Form + Zod validation
+- React Markdown + Remark GFM
+
+### 📁 Project structure highlights
+
+- `src/app` – App Router routes, including API endpoints
+- `src/components` – Reusable UI and client components
+- `src/lib` – Database utilities, domain logic, and validation
+- `src/types` – TypeScript module augmentations
+
+### 🧭 Deployment tips
+
+- Ensure `AUTH_SECRET` is set in production (e.g., Vercel env vars)
+- Provision MongoDB (MongoDB Atlas is a good fit)
+- Set `NEXTAUTH_URL` to your production URL when deploying
+
+Enjoy building with Aurora! Contributions and customization are encouraged.
